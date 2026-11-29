@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Doze: does this device support STATE_DOZE?  -->
+    <bool name="doze_display_state_supported">true</bool>
+
+    <!-- UDFPS (JIIOV optico): se usa el HBM local del panel (HBM=2, "hbm-fod-on-command"),
+         que ilumina solo la zona del sensor y compensa el resto de la pantalla por si mismo
+         (registro alpha 0x63 segun el brillo). No hace falta capa oscura de SystemUI.
+         El panel solo acepta HBM local a 120 Hz: lo pide el voto UDFPS de DisplayModeDirector. -->
+    <bool name="config_udfpsFrameworkDimming">false</bool>
+
+    <!-- Icono de huella en el bloqueo: false = comportamiento stock (siempre visible). -->
+    <bool name="config_udfpsIconOnTouchOnly">false</bool>  <!-- stock: siempre visible -->
+
+    <!-- Sensor de gestos de Motorola (touchscreen_mmi): un solo sensor para todos los gestos.
+         values[0]: 4 = doble toque (despierta), 2 = dedo sobre el sensor de huella (zero tap,
+         desbloqueo con la pantalla apagada), 3 = dedo fuera. -->
+    <string name="config_dozeGestureSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+    <integer name="config_dozeGestureDoubleTapValue">4</integer>
+    <integer name="config_dozeGestureFingerDownValue">2</integer>
+    <!-- Indicación del bloqueo un poco más abajo (AOSP: 32dp). -->
+    <dimen name="keyguard_indication_margin_bottom">16dp</dimen>
+
+    <!-- Valores visuales del SystemUI del Android 17 de Motorola (marvel). -->
+    <bool name="config_swipeToOpenGlanceableHub">false</bool>
+    <bool name="flag_charging_ripple">false</bool>
+    <bool name="flag_conversations">false</bool>
+    <bool name="kg_use_all_caps">false</bool>
+    <bool name="long_press_keyguard_customize_lockscreen_enabled">true</bool>
+    <dimen name="biometric_dialog_fingerprint_icon_height">64dp</dimen>
+    <dimen name="biometric_dialog_fingerprint_icon_width">64dp</dimen>
+    <dimen name="expanded_title_margin_bottom">16dp</dimen>
+    <dimen name="freeform_decor_caption_height">40dp</dimen>
+    <dimen name="global_actions_power_dialog_item_bottom_margin">45dp</dimen>
+    <dimen name="global_actions_power_dialog_item_height">190dp</dimen>
+    <dimen name="global_actions_power_dialog_item_width">255dp</dimen>
+    <dimen name="global_actions_translate">9dp</dimen>
+    <dimen name="keyguard_affordance_horizontal_offset">24dp</dimen>
+    <dimen name="keyguard_affordance_vertical_offset">50dp</dimen>
+    <dimen name="keyguard_indication_y_translation">24dp</dimen>
+    <dimen name="lock_icon_padding">36px</dimen>
+    <dimen name="max_window_blur_radius">70px</dimen>
+    <dimen name="navigation_home_handle_width">120dp</dimen>
+    <dimen name="settingslib_scrim_visible_height_trigger">112dp</dimen>
+    <dimen name="settingslib_toolbar_layout_height">112dp</dimen>
+    <dimen name="status_bar_wifi_signal_height_updated">14sp</dimen>
+    <dimen name="status_bar_wifi_signal_horizontal_margin">2.5sp</dimen>
+    <integer name="config_keyguardMaxRefreshRate">60</integer>
+    <integer name="max_notif_icons_on_aod">4</integer>
+</resources>

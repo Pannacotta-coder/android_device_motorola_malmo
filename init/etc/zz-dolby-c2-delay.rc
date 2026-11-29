@@ -1,0 +1,14 @@
+# El store C2 de Dolby crashea con SIGSEGV (null deref en el registro HIDL)
+# cuando arranca en class hal al mismo tiempo que los otros C2 stores.
+# Probado en vivo: reiniciarlo con el sistema ya arrancado no crashea.
+# Se arranca al completar el boot (hwservicemanager ya estable).
+service vendor-dolby-media-c2-hal-1-0 /vendor/bin/hw/vendor.dolby.media.c2@1.0-service override
+    class late_start
+    user mediacodec
+    group camera mediadrm drmrpc
+    ioprio rt 4
+    writepid /dev/cpuset/foreground/tasks
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor-dolby-media-c2-hal-1-0
