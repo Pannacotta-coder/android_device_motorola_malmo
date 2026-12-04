@@ -35,6 +35,10 @@ PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
 
+# Overlay de estilo Moto para SystemUI (plan D)
+PRODUCT_PACKAGES += \
+    MotoStyleSystemUIOverlay
+
 # API levels
 BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 35
@@ -246,6 +250,7 @@ TARGET_USES_MOTCAMERA5 := true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/media_profiles_V1_0.xml
 PRODUCT_SOONG_NAMESPACES += device/motorola/malmo/camera5
+
 PRODUCT_PACKAGES += MotCamera5-malmo
 
 # Moto Camera 4 shared dependencies only; MotCamera4-malmo is disabled in its malmo.mk.
@@ -441,3 +446,18 @@ PRODUCT_COPY_FILES += \
 # Script de ajustes de red/scheduler (servicio oneshot)
 PRODUCT_COPY_FILES += \
     device/motorola/malmo/init/bin/malmo_tuning.sh:$(TARGET_COPY_OUT_VENDOR)/etc/malmo_tuning.sh
+
+# Configuración de overlays del producto: activa MotoStyleSystemUIOverlay por defecto
+PRODUCT_COPY_FILES += \
+    device/motorola/malmo/MotoStyleSystemUIOverlay/overlay-config.xml:$(TARGET_COPY_OUT_PRODUCT)/overlay/config/config.xml
+
+# Dex de Moto para el injerto de LiveContent (/system_ext/etc/moto-livecontent/)
+PRODUCT_PACKAGES += \
+    MotoLiveContentDexBase \
+    MotoLiveContentDex \
+    MotoLiveContentDex2 \
+    MotoLiveContentDexStub
+
+# APK de recursos de Moto para el injerto (lo carga un AssetManager aparte)
+PRODUCT_PACKAGES += \
+    MotoLiveContentRes

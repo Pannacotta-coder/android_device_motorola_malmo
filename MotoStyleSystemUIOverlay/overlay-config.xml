@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Configuración de overlays del producto (leída por OverlayConfig al arrancar).
+    Activa por defecto el overlay de apariencia del motorola signature 27.
+    Es "mutable": el usuario puede desactivarlo con `cmd overlay disable`.
+-->
+<config>
+    <overlay package="com.motostyle.sw27.overlay" mutable="true" enabled="true" />
+</config>
