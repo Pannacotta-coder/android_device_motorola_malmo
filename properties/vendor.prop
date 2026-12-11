@@ -231,6 +231,11 @@ debug.stagefright.c2inputsurface=-1
 debug.stagefright.ccodec=4
 debug.stagefright.omx_default_rank=0
 
+# NFC
+# El HAL NXP de AOSP no detecta el modelo de chip como el HAL de stock (nqnfc); sin esto
+# busca libnfc-nxp.conf (no existe) y nunca inicializa el chip. El chip es SN220 (FW 01.01.35).
+persist.vendor.nfc.config_file_name=libnfc-nxp_SN220T.conf
+
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
@@ -274,3 +279,4 @@ vendor.usb.rmnet.inst.name=rmnet
 vendor.usb.rndis.func.name=gsi
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=0
+
