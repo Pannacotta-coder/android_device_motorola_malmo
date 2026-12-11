@@ -176,6 +176,8 @@ PRODUCT_PACKAGES += \
     fstab.qcom.zram
 
 PRODUCT_PACKAGES += \
+    ims_boot_fix.rc \
+    ims_boot_fix.sh \
     init.mmi.chipset.rc \
     init.mmi.overlay.rc \
     init.mmi.rc \
@@ -260,6 +262,7 @@ PRODUCT_PACKAGES += \
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworkResOverlayMalmo \
+    TelephonyOverlayMalmo \
     SettingsOverlayMalmo \
     SystemUIOverlayMalmo \
     WifiOverlayMalmo

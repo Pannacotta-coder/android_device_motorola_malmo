@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- ImsService de Qualcomm. Sin este valor (vacio por defecto en AOSP), ImsResolver
+         no enlaza ningun IMS y el framework se queda sin VoLTE: las llamadas acaban en
+         CS fallback 3G. Para RCS haria falta config_ims_rcs_package. -->
+    <string name="config_ims_mmtel_package" translatable="false">org.codeaurora.ims</string>
+</resources>

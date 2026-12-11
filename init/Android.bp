@@ -72,3 +72,15 @@ prebuilt_etc {
     vendor: true,
 }
 
+// Hook de arranque: fuerza VoLTE/VoNR y asegura el registro IMS.
+prebuilt_etc {
+    name: "ims_boot_fix.rc",
+    src: "etc/ims_boot_fix.rc",
+    sub_dir: "init",
+}
+
+prebuilt_etc {
+    name: "ims_boot_fix.sh",
+    src: "etc/ims_boot_fix.sh",
+}
+
