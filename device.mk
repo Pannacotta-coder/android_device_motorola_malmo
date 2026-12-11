@@ -272,6 +272,12 @@ $(call inherit-product, hardware/dolby/dolby.mk)
 PRODUCT_PACKAGES += \
     DolbyAtmos
 
+# Gestos de Motorola (hardware/motorola/packages/MotoActions): linterna con "chop chop",
+# silenciar al voltear / al levantar / pasando la mano y pantalla ambiente con los sensores de Moto
+# (Flat Up/Down, Stowed, ChopChop). Los tipos de sensor coinciden con los de malmo.
+PRODUCT_PACKAGES += \
+    MotoActions
+
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworkResOverlayMalmo \
