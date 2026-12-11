@@ -157,6 +157,13 @@ PRODUCT_PACKAGES += \
     hwservicemanager \
     android.hidl.allocator@1.0-service
 
+# Kernel modules
+# vendor_modprobe.sh lee modules.blocklist.$(ro.boot.device): deja fuera del arranque masivo
+# los modulos que init.mmi.overlay.rc/init.mmi.chipset.rc cargan despues. Sin el,
+# mmi_parallel_charger_iio se carga antes que la bateria de smb5 y da panic al suspender.
+PRODUCT_COPY_FILES += \
+    device/motorola/malmo-kernel/modules/vendor_dlkm/modules.blocklist.malmo:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.blocklist.malmo
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
