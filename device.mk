@@ -435,3 +435,7 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/malmo/proprietary/vendor/lib64/libportrait_repair_ppl3_ocl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libportrait_repair_ppl3_ocl.so \
     vendor/motorola/malmo/proprietary/vendor/lib64/libsdk_sr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsdk_sr.so
 
+# Script de ajustes de red/scheduler (servicio oneshot)
+PRODUCT_COPY_FILES += \
+    device/motorola/malmo/init/bin/malmo_tuning.sh:$(TARGET_COPY_OUT_VENDOR)/etc/malmo_tuning.sh
+

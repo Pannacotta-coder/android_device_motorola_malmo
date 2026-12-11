@@ -739,3 +739,25 @@ on property:sys.clear_batt_first_usage_date=true
 
 on property:vendor.ultrasound.cal=1
    chmod 0771 /mnt/vendor/persist/factory/audio/upd_calib_v2
+
+# Ajuste de rate limits del gobernador WALT (libperfmgr no puede abrirlos al inicio
+# y cachea fd=-1; se aplican aqui una vez arrancado el sistema).
+on property:sys.boot_completed=1
+    # Red: fq_codel como qdisc por defecto y BBR cuando el kernel lo traiga
+    write /proc/sys/net/core/default_qdisc fq_codel
+    write /proc/sys/net/ipv4/tcp_congestion_control bbr
+    write /sys/devices/system/cpu/cpu0/cpufreq/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpu0/cpufreq/walt/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpu6/cpufreq/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpu6/cpufreq/walt/down_rate_limit_us 20000
+
+# Ajustes de red/scheduler tras el arranque (script, mas fiable que write)
+service malmo_tuning /vendor/bin/sh /vendor/etc/malmo_tuning.sh
+    class late_start
+    user root
+    group root system
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start malmo_tuning
