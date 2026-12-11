@@ -1,0 +1,3 @@
+hal_attribute(moto_panel);
+hal_attribute(mottouch);
+hal_attribute(fdrcontrol);

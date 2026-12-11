@@ -1,0 +1,39 @@
+# ---- Reglas de malmo para pasar a Enforcing (denegaciones vistas en permisivo) ----
+
+# Vibrador: aw8692x en sysfs_leds (genfs_contexts)
+allow hal_vibrator_default sysfs_leds:dir r_dir_perms;
+allow hal_vibrator_default sysfs_leds:file rw_file_perms;
+
+# Tactil: init.mmi.touch.sh lee el nombre del panel y fuerza reflash si cambia el firmware
+allow vendor_init_touch vendor_sysfs_graphics:file r_file_perms;
+
+# Scripts init.mmi.* (block_perm, display, usb, modem-rfs) en vendor_qti_init_shell
+allow vendor_qti_init_shell self:capability { chown fowner fsetid };
+allow vendor_qti_init_shell vendor_utags_block_device:blk_file { getattr setattr };
+allow vendor_qti_init_shell block_device:blk_file { getattr setattr };
+allow vendor_qti_init_shell vendor_persist_rfs_file:dir create_dir_perms;
+allow vendor_qti_init_shell vendor_persist_rfs_file:file create_file_perms;
+allow vendor_qti_init_shell kmsg_device:chr_file w_file_perms;
+set_prop(vendor_qti_init_shell, vendor_mot_hw_prop)
+allow vendor_qti_init_shell vendor_sysfs_battery_supply:file setattr;
+
+# thermal-engine recorre /proc/<pid> de todos los procesos: no lo necesita para funcionar
+# (la bateria ya la cubre thermal-engine.te de QCOM una vez etiquetada en genfs_contexts)
+dontaudit vendor_thermal-engine domain:dir search;
+dontaudit vendor_thermal-engine domain:file r_file_perms;
+dontaudit vendor_thermal-engine self:capability sys_ptrace;
+
+# hvdcp_opti lee el nombre del canal iio del cargador
+allow vendor_hvdcp vendor_sysfs_battery_supply:dir r_dir_perms;
+allow vendor_hvdcp vendor_sysfs_battery_supply:file r_file_perms;
+
+# El HAL de camara (libs de Moto) enumera todas las propiedades: sin efecto si se le niega
+dontaudit hal_camera_default property_type:file { getattr map open read };
+
+# Huella Goodix: lee el evento de dedo del tactil y el brillo para su propio HBM
+allow hal_fingerprint_default vendor_sysfs_touchpanel:dir r_dir_perms;
+allow hal_fingerprint_default vendor_sysfs_touchpanel:file rw_file_perms;
+
+# init.mmi: escribe mot_efs_buffered_log.txt en /data/vendor (denegación vista en permisivo)
+allow vendor_qti_init_shell vendor_data_file:file rw_file_perms;
+allow vendor_qti_init_shell vendor_data_file:dir search;

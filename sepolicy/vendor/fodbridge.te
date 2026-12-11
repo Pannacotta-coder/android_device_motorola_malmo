@@ -1,0 +1,20 @@
+type fodbridge, domain;
+type fodbridge_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(fodbridge)
+
+# Finger down/up keys from goodix_ts
+allow fodbridge input_device:dir r_dir_perms;
+allow fodbridge input_device:chr_file r_file_perms;
+
+# touch_down / touch_up to the JIIOV driver
+allow fodbridge vendor_sysfs_fingerprint:file w_file_perms;
+
+# Local HBM through IDisplayPanel.setMode
+binder_use(fodbridge)
+hal_client_domain(fodbridge, hal_moto_panel)
+
+# sys.udfps.active, set by SystemUI
+get_prop(fodbridge, udfps_prop)
+
+# fodbridge -c: comprueba panelDC tras setDcMode
+allow fodbridge vendor_sysfs_graphics:file r_file_perms;

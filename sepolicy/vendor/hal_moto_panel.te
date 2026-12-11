@@ -1,0 +1,4 @@
+binder_call(hal_moto_panel_client, hal_moto_panel_server)
+binder_call(hal_moto_panel_server, hal_moto_panel_client)
+
+hal_attribute_service(hal_moto_panel, hal_moto_panel_aidl_service)

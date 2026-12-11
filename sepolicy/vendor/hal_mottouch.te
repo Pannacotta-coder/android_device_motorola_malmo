@@ -1,0 +1,13 @@
+# com.motorola.hardware.display.touch-service (IMotTouch), sacado del vendor_sepolicy.cil stock
+type hal_mottouch_default, domain;
+hal_server_domain(hal_mottouch_default, hal_mottouch)
+type hal_mottouch_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mottouch_default)
+
+hal_attribute_service(hal_mottouch, hal_mottouch_aidl_service)
+binder_call(hal_mottouch_client, hal_mottouch_server)
+binder_call(hal_mottouch_server, hal_mottouch_client)
+binder_use(hal_mottouch_default)
+
+rw_dir_file(hal_mottouch_default, vendor_sysfs_touchpanel)
+get_prop(hal_mottouch_default, vendor_mot_touch_prop)

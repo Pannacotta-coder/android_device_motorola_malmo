@@ -1,0 +1,2 @@
+persist.vendor.paramfile.    u:object_r:vendor_mot_paramfile_prop:s0
+ro.vendor.paramfile.         u:object_r:vendor_mot_paramfile_prop:s0

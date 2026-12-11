@@ -1,0 +1,15 @@
+/vendor/bin/fodbridge                                                   u:object_r:fodbridge_exec:s0
+/vendor/bin/hw/com\.motorola\.hardware\.display\.panel-service          u:object_r:hal_moto_panel_default_exec:s0
+
+# Servicios/scripts de Motorola que corrian en el dominio "init" (sin etiqueta): en Enforcing
+# init no puede ejecutarlos sin transicion. Los scripts usan el dominio de shell de QCOM.
+/vendor/bin/hw/com\.motorola\.hardware\.display\.touch-service         u:object_r:hal_mottouch_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.fdr-service                         u:object_r:hal_fdrcontrol_default_exec:s0
+/vendor/bin/init\.mmi\.usb\.sh                                         u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.mmi\.display\.sh                                     u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.mmi\.block_perm\.sh                                  u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.mmi\.modem-rfs\.sh                                   u:object_r:vendor_qti_init_shell_exec:s0
+
+# Huella Goodix (unidades de malmo con goodix_fod_mmi en vez de JIIOV)
+/data/vendor/goodix(/.*)?                                              u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/gf_data(/.*)?                                             u:object_r:fingerprint_vendor_data_file:s0
