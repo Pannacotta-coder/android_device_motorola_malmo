@@ -64,3 +64,11 @@ prebuilt_etc {
     src: "etc/ueventd.qcom.rc",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "zz-dolby-c2-delay.rc",
+    src: "etc/zz-dolby-c2-delay.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+

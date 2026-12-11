@@ -182,7 +182,8 @@ PRODUCT_PACKAGES += \
     init.qcom.rc \
     init.recovery.qcom.rc \
     init.target.rc \
-    ueventd.qcom.rc
+    ueventd.qcom.rc \
+    zz-dolby-c2-delay.rc
 
 # Recovery: vendor_dlkm modules that recovery needs (charger, USB, battery and touch).
 # With fw_devlink.strict=1 and without the bq25960 driver (sc8541_mmi_iio), qpnp-smb5
@@ -237,6 +238,24 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_de/android.hardware.nfc.ese.xml \
     frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_de/android.hardware.se.omapi.ese.xml \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
+
+# Dolby Atmos (hardware/dolby, rama moto-A17 de swiitch-OFF-Lab) + app libre DolbyUI
+# (packages/apps/DolbyUI, rama aa). Los efectos dap/dvl/gamedap estan en audio/audio_effects.xml;
+# media_codecs_blair.xml (stock) ya incluye media_codecs_dolby_audio.xml.
+# Las afinaciones DAX son las de malmo stock: van antes que las del repo (gana la primera copia).
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/audio/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_1.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_2.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_3.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_4.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_4.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_5.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_5.xml \
+    $(LOCAL_PATH)/audio/dolby/dax-moto_6.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_6.xml
+
+$(call inherit-product, hardware/dolby/dolby.mk)
+
+PRODUCT_PACKAGES += \
+    DolbyAtmos
 
 # Overlays
 PRODUCT_PACKAGES += \
