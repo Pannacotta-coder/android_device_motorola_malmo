@@ -269,4 +269,18 @@
          rates are available from hardware composer. Only has an effect if the value is
          non-zero. -->
     <integer name="config_defaultPeakRefreshRate">120</integer>
+
+
+    <!-- Gestos de doze con el sensor de Motorola (dt-gesture). AOSP espera estos
+         recursos del framework; sin ellos no se registra ningun sensor y no
+         funcionan ni el doble toque ni la huella con la pantalla apagada. -->
+    <string name="config_dozeDoubleTapSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+
+    <!-- Tocar la pantalla despierta el equipo (gesto "tap screen"), con el mismo
+         sensor de Motorola que el doble toque. -->
+    <string name="config_dozeTapSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+
+    <!-- Mostrar el apartado "Always On Display" en Ajustes > Pantalla > Bloqueo -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
 </resources>

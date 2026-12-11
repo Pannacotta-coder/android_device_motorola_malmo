@@ -15,4 +15,11 @@
 
     <!-- Icono de huella en el bloqueo: false = comportamiento stock (siempre visible). -->
     <bool name="config_udfpsIconOnTouchOnly">false</bool>  <!-- stock: siempre visible -->
+
+    <!-- Sensor de gestos de Motorola (touchscreen_mmi): un solo sensor para todos los gestos.
+         values[0]: 4 = doble toque (despierta), 2 = dedo sobre el sensor de huella (zero tap,
+         desbloqueo con la pantalla apagada), 3 = dedo fuera. -->
+    <string name="config_dozeGestureSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+    <integer name="config_dozeGestureDoubleTapValue">4</integer>
+    <integer name="config_dozeGestureFingerDownValue">2</integer>
 </resources>

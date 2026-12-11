@@ -248,3 +248,11 @@ on moto-charger
 
 on property:ro.boot.secure_hardware=1 && property:ro.build.type=user && property:vendor.post_boot.parsed=1
     write /proc/sys/walt/panic_on_walt_bug 0x4544DE18
+
+# Gestos del tactil con la pantalla apagada (touchscreen_mmi): 17 = zero tap (dedo sobre el
+# sensor de huella), 49 = doble toque. Por defecto el driver arranca con todos apagados
+# (gesture_mode_type 0x00) y entra en Deepsleep al suspender. Los eventos llegan al sensor
+# "dt-gesture", que SystemUI reparte entre doble toque y huella con la pantalla apagada.
+on property:sys.boot_completed=1
+    write /sys/class/touchscreen/primary/gesture 17
+    write /sys/class/touchscreen/primary/gesture 49
