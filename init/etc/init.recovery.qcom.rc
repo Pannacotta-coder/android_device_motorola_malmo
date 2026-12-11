@@ -31,12 +31,25 @@ on early-init
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
+    start vendor.cargarmods
 
+# malmo: vendor_dlkm modules that recovery needs (charger, USB, battery, touch). Without them,
+# under fw_devlink.strict=1, qpnp-smb5 and everything hanging off it defers forever. See
+# /system/bin/cargar_modulos.sh. It is a service so init is not blocked.
+service vendor.cargarmods /system/bin/sh /system/bin/cargar_modulos.sh
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+# malmo (blair): el glue dwc3-msm es 4e00000.ssusb, no el a600000.ssusb de otros SoC. Con el
+# valor por defecto anterior la escritura de "peripheral" fallaba y el recovery no aparecia
+# por USB (ro.boot.usb.dwc3_msm no esta definido en el bootconfig).
+# The controller (4e00000.ssusb) only shows up once cargar_modulos.sh loads the charger
+# modules, and that script puts it in peripheral mode. Do not wait here: "wait" blocked init 5 s.
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
-    wait /sys/class/udc/${ro.boot.usbcontroller} 1
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}

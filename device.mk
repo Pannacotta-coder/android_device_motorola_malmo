@@ -179,6 +179,27 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     ueventd.qcom.rc
 
+# Recovery: vendor_dlkm modules that recovery needs (charger, USB, battery and touch).
+# With fw_devlink.strict=1 and without the bq25960 driver (sc8541_mmi_iio), qpnp-smb5
+# defers forever, taking USB (no UDC -> no adb/sideload), the "battery" power_supply
+# (mmi-smbcharger-iio) and the touchscreen with it. recovery/cargar_modulos.sh loads them from a
+# service (vendor.cargarmods in init.recovery.qcom.rc). The .ko files are stripped copies
+# (recovery/actualizar-modulos.sh regenerates them from malmo-kernel): the recovery ramdisk
+# has to be lz4 and about 19.6 MB at most, or it does not boot.
+MALMO_RECOVERY_KERNEL_MODULES := \
+    sc8541_mmi_iio mmi_annotate mmi_info mmi_charger mmi-smbcharger-iio \
+    mmi_parallel_charger_iio sensors_class mmi_relay touchscreen_mmi goodix_brl_mmi
+
+MALMO_RECOVERY_TOUCH_FIRMWARE := \
+    goodix-tm-gt9916S-24062808-667BD9A9-malmo.bin \
+    tm_goodix_firmware.bin \
+    tm_goodix_cfg_group.bin
+
+PRODUCT_COPY_FILES += \
+    device/motorola/malmo/recovery/cargar_modulos.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/cargar_modulos.sh \
+    $(foreach m,$(MALMO_RECOVERY_KERNEL_MODULES),device/motorola/malmo/recovery/modules/$(m).ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules-recovery/$(m).ko) \
+    $(foreach f,$(MALMO_RECOVERY_TOUCH_FIRMWARE),vendor/motorola/malmo/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/$(f))
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
