@@ -157,6 +157,10 @@ PRODUCT_PACKAGES += \
     hwservicemanager \
     android.hidl.allocator@1.0-service
 
+# Fingerprint (UDFPS bridge)
+PRODUCT_PACKAGES += \
+    fodbridge
+
 # Kernel modules
 # vendor_modprobe.sh lee modules.blocklist.$(ro.boot.device): deja fuera del arranque masivo
 # los modulos que init.mmi.overlay.rc/init.mmi.chipset.rc cargan despues. Sin el,

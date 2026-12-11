@@ -6,4 +6,13 @@
 <resources>
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
+
+    <!-- UDFPS (JIIOV optico): se usa el HBM local del panel (HBM=2, "hbm-fod-on-command"),
+         que ilumina solo la zona del sensor y compensa el resto de la pantalla por si mismo
+         (registro alpha 0x63 segun el brillo). No hace falta capa oscura de SystemUI.
+         El panel solo acepta HBM local a 120 Hz: lo pide el voto UDFPS de DisplayModeDirector. -->
+    <bool name="config_udfpsFrameworkDimming">false</bool>
+
+    <!-- Icono de huella en el bloqueo: false = comportamiento stock (siempre visible). -->
+    <bool name="config_udfpsIconOnTouchOnly">false</bool>  <!-- stock: siempre visible -->
 </resources>
