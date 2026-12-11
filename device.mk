@@ -241,6 +241,19 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_de/android.hardware.se.omapi.ese.xml \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
 
+# Moto Camera 5 (Camera5) + common permissions
+TARGET_USES_MOTCAMERA5 := true
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/media_profiles_V1_0.xml
+PRODUCT_SOONG_NAMESPACES += device/motorola/malmo/camera5
+
+PRODUCT_PACKAGES += MotCamera5-malmo
+
+# Moto Camera 4 shared dependencies only; MotCamera4-malmo is disabled in its malmo.mk.
+# Camera5 is the shipped camera app.
+TARGET_MOTCAMERA4 := malmo
+$(call inherit-product, vendor/motorola/MotCamera4-sm6375/motcamera4.mk)
+
 # Dolby Atmos (hardware/dolby, rama moto-A17 de swiitch-OFF-Lab) + app libre DolbyUI
 # (packages/apps/DolbyUI, rama aa). Los efectos dap/dvl/gamedap estan en audio/audio_effects.xml;
 # media_codecs_blair.xml (stock) ya incluye media_codecs_dolby_audio.xml.
@@ -410,3 +423,9 @@ PRODUCT_PACKAGES += \
 
 # Vendor
 $(call inherit-product, vendor/motorola/malmo/malmo-vendor.mk)
+
+# Moto Camera: libs publicas que la app espera (retrato / super resolucion)
+PRODUCT_COPY_FILES += \
+    vendor/motorola/malmo/proprietary/vendor/lib64/libportrait_repair_ppl3_ocl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libportrait_repair_ppl3_ocl.so \
+    vendor/motorola/malmo/proprietary/vendor/lib64/libsdk_sr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsdk_sr.so
+

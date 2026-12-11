@@ -1,2 +1,8 @@
 # Qti
 ro.vendor.qti.va_odm.support=1
+
+# Apps que pueden ver las camaras con ID >= 2 (ultra gran angular / macro). Maximo 91 caracteres
+# (no es ro.*). Va en odm y no en vendor.prop: el paquete de Moto Camera (MotCamera-common) ya
+# define esta propiedad en vendor y system_ext, y dos valores en la misma particion son un error de
+# compilacion. init carga odm despues de vendor, asi que este valor es el que queda.
+vendor.camera.aux.packagelist=com.motorola.camera3,com.android.MGC_9_8_102

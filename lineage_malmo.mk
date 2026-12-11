@@ -7,6 +7,10 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Sin app de camara en la ROM (ni Aperture ni Moto Camera): se instala aparte (p. ej. GCam).
+# Tiene que ir antes de heredar common_full_phone.mk, que comprueba la variable al incluirse.
+PRODUCT_NO_CAMERA := true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 

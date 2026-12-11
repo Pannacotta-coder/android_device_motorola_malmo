@@ -1,3 +1,9 @@
+# Camera
+# La CHI de Motorola (com.qti.chi.override.so) llama a isRunningWithVendorEnhancedFramework();
+# sin esta propiedad cree que es un "AOSP puro", ignora malmo.xml y solo arma 2 camaras
+# (sin ultra gran angular ni macro). Stock la define en system y system_ext.
+ro.vendor.qti.va_aosp.support=1
+
 # CNE
 persist.vendor.cne.feature=1
 
@@ -12,3 +18,6 @@ ril.subscription.types=NV,RUIM
 ro.radio.device_type=1
 ro.telephony.default_network=26,26
 telephony.lteOnCdmaDevice=1
+
+# Expose the hidden ultra-wide camera (vendor id 2) to Camera2 apps
+ro.camera.extra_id=2

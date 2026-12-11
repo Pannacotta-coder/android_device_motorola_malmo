@@ -1,0 +1,37 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app_import {
+    name: "MotCamera5-malmo",
+    owner: "motorola",
+    apk: "MotCamera5-malmo.apk",
+    preprocessed: true,
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    product_specific: true,
+    required: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+        "com.motorola.camera5",
+        "com.motorola.camera5.adobe_scan",
+        "com.motorola.camera5.lens",
+        "com.motorola.motosignature",
+        "moto-core_services",
+        "moto-settings",
+        "privapp-permissions-com.motorola.camera5",
+    ],
+    overrides: [
+        "Aperture",
+        "Camera",
+        "Camera2",
+        "Snap",
+        "Snap2",
+        "SnapdragonCamera",
+        "SnapdragonCamera2",
+    ],
+}
