@@ -1,0 +1,8 @@
+// Overlay (RRO) que aplica la apariencia del SystemUI del donante sobre Lineage.
+// Plan D: sólo recursos de mismo nombre con distinto valor; sin código.
+runtime_resource_overlay {
+    name: "MotoStyleSystemUIOverlay",
+    theme: "MotoStyle",
+    product_specific: true,
+    sdk_version: "current",
+}

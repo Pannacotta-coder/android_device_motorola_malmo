@@ -35,6 +35,10 @@ PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
 
+# Overlay de estilo Moto para SystemUI (plan D)
+PRODUCT_PACKAGES += \
+    MotoStyleSystemUIOverlay
+
 # API levels
 BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 35
@@ -435,7 +439,25 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/malmo/proprietary/vendor/lib64/libportrait_repair_ppl3_ocl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libportrait_repair_ppl3_ocl.so \
     vendor/motorola/malmo/proprietary/vendor/lib64/libsdk_sr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsdk_sr.so
 
+# Overlays RRO del stock: ELIMINADOS (27-nov-2026, vendor/motorola/malmo/overlays*).
+# Inyectaban clases/paquetes inexistentes en Lineage (MotoEnterpriseDevicePolicyServiceExtension,
+# com.google.android.ext.services) y provocaban bootloop en PackageManagerService. No reactivar.
+
 # Script de ajustes de red/scheduler (servicio oneshot)
 PRODUCT_COPY_FILES += \
     device/motorola/malmo/init/bin/malmo_tuning.sh:$(TARGET_COPY_OUT_VENDOR)/etc/malmo_tuning.sh
 
+# Configuración de overlays del producto: activa MotoStyleSystemUIOverlay por defecto
+PRODUCT_COPY_FILES += \
+    device/motorola/malmo/MotoStyleSystemUIOverlay/overlay-config.xml:$(TARGET_COPY_OUT_PRODUCT)/overlay/config/config.xml
+
+# Dex de Moto para el injerto de LiveContent (/system_ext/etc/moto-livecontent/)
+PRODUCT_PACKAGES += \
+    MotoLiveContentDexBase \
+    MotoLiveContentDex \
+    MotoLiveContentDex2 \
+    MotoLiveContentDexStub
+
+# APK de recursos de Moto para el injerto (lo carga un AssetManager aparte)
+PRODUCT_PACKAGES += \
+    MotoLiveContentRes

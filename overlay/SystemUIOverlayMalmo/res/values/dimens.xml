@@ -25,4 +25,18 @@
          Con el valor por defecto (-1) el icono UDFPS de la pantalla de bloqueo sale con tamano
          negativo y relleno de ~3091 px: se ve un trozo gigante y recortado del icono. -->
     <item name="pixel_pitch" format="float" type="dimen">63.9</item>
+
+    <!-- Hello UI: valores del overlay separado com.malmo.hellooverlay, fusionados aquí. -->
+    <dimen name="volume_dialog_width">72dp</dimen>
+    <dimen name="volume_dialog_window_width">200dp</dimen>
+    <dimen name="volume_dialog_background_corner_radius">30dp</dimen>
+    <dimen name="qs_corner_radius">32dp</dimen>
+    <dimen name="notification_corner_radius">32dp</dimen>
+    <dimen name="notification_shade_content_margin_horizontal">16dp</dimen>
+
+    <!-- Alinear el contenido izquierdo del status bar con el margen de QS. -->
+    <dimen name="status_bar_padding_start">4dp</dimen>
+
+    <!-- Alinear el contenido derecho del status bar con el margen de QS. -->
+    <dimen name="status_bar_padding_end">4dp</dimen>
 </resources>
