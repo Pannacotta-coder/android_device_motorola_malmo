@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Perfil de consumo de malmo, copiado del stock (W1UOS36H,
+     vendor/overlay/framework-res__auto_generated_rro_vendor.apk). Es el mismo que trae el overlay
+     de phh-treble 1.18.6. Lo usa BatteryStats para estimar el consumo por app.
+-->
 <device name="Android">
     <item name="none">0</item>
     <item name="screen.on">109.37</item>
