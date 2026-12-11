@@ -74,7 +74,12 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('setsockopt: 1'),
     'vendor/lib64/libsensorndkbridge.so': blob_fixup()
         .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so'),
-    'system_ext/etc/permissions/moto-telephony.xml': blob_fixup()
+    (
+        'system_ext/etc/permissions/com.motorola.motosignature.xml',
+        'system_ext/etc/permissions/moto-core_services.xml',
+        'system_ext/etc/permissions/moto-settings.xml',
+        'system_ext/etc/permissions/moto-telephony.xml',
+    ): blob_fixup()
         .regex_replace('/system/', '/system_ext/'),
     'system_ext/priv-app/ims/ims.apk': blob_fixup()
         .apktool_patch('ims-patches'),
