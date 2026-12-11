@@ -433,33 +433,9 @@ on property:sys.boot_completed=1 && property:ro.vendor.zram.product_swapon=""
 on property:sys.boot_completed=1 && property:ro.vendor.bootreason=coldboot
     start vendor.apanic_copy
 
-on property:ro.vendor.bootreason=watchdog
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=pmic_watchdog
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=kernel_panic
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=hw_warmreset
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
+# Stock para Android tras un panic/watchdog y espera a que apanic_save.sh (no incluido en
+# esta build) guarde el volcado; sin el script el telefono se queda en el logo. El volcado
+# sigue disponible en /sys/fs/pstore.
 
 on property:persist.vendor.log.aplogd.enable=1
     start vendor.aplogd
