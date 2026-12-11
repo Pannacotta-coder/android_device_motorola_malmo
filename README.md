@@ -40,7 +40,6 @@ del firmware stock:
 
 - `BoardConfig.mk`, `device.mk`, `lineage_malmo.mk` — configuración del dispositivo.
 - `camera5/` — Moto Camera 5 como prebuilt (APK fuera de Git, ver Release).
-- `MotoLiveContentDex/` — dex del injerto de LiveContent (port Signature 27) y `moto-res.apk`.
 - `MotoStyleSystemUIOverlay/` — overlay de estilo Moto para SystemUI.
 - `overlay/` — RROs de LineageOS/AOSP (SystemUI, Telephony/VoLTE, FrameworkRes…).
 - `carrierconfig/vendor.xml` — CarrierConfig de 85 operadores con VoLTE/VoWiFi (stock).

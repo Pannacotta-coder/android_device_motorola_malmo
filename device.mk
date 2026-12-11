@@ -450,14 +450,3 @@ PRODUCT_COPY_FILES += \
 # Configuración de overlays del producto: activa MotoStyleSystemUIOverlay por defecto
 PRODUCT_COPY_FILES += \
     device/motorola/malmo/MotoStyleSystemUIOverlay/overlay-config.xml:$(TARGET_COPY_OUT_PRODUCT)/overlay/config/config.xml
-
-# Dex de Moto para el injerto de LiveContent (/system_ext/etc/moto-livecontent/)
-PRODUCT_PACKAGES += \
-    MotoLiveContentDexBase \
-    MotoLiveContentDex \
-    MotoLiveContentDex2 \
-    MotoLiveContentDexStub
-
-# APK de recursos de Moto para el injerto (lo carga un AssetManager aparte)
-PRODUCT_PACKAGES += \
-    MotoLiveContentRes

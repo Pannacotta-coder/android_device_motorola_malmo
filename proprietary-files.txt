@@ -1583,14 +1583,3 @@ vendor/lib64/libmmosal_vendor.so
 
 vendor/lib64/libportrait_repair_ppl3_ocl.so;DISABLE_CHECKELF
 vendor/lib64/libsdk_sr.so;DISABLE_CHECKELF
-
-# --- Port Signature 27: dex de Moto para el injerto de LiveContent -------------
-# NO salen del dump del firmware: son el dex del SystemUI del donante separado por
-# la línea B (LiveContent) y parcheado con WS/port_sw27/tools/patch_motodex.py.
-# Se instalan como prebuilt_etc en /system_ext/etc/moto-livecontent/ (ver
-# MotoLiveContentDex/Android.bp). Hashes de referencia (sha256):
-#   base:        dd8a4a018704c281ac88c1028ca628eae8ae26cf31d0057449f9da29104ca8c6
-#   stub:        32affc897e06688def06d5aba5340e39a590d54276b16a15b1314075c8b1f056
-#   livecontent: a6a71d265c15de145434b2bcb39b27e440dd1ec3fd8a7316a9d26f06d8bc3003
-#   livecontent2:1ede616b4fa6a6ce0ec66b867795d10fa5347e6304ed39eadc01300e6f8b8bab
-# Se dejan como blobs del árbol (MotoLiveContentDex/) y no como extract de stock.
