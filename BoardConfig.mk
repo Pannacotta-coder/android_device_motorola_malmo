@@ -93,7 +93,7 @@ BOARD_BOOTCONFIG := \
     androidboot.load_modules_parallel=true
 
 BOARD_BOOTCONFIG += \
-    androidboot.selinux=permissive
+    androidboot.selinux=enforcing
 
 # Kernel (prebuilt)
 PREBUILT_PATH := device/motorola/malmo-kernel
